@@ -4,24 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Viktorias inbjudan</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>Viktoria och Pontus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0}
-img{max-width:100%}
-/* VOICE occasion, hushed and playful
-   IDEA a pastel grand hotel facade, as in a Wes Anderson film: symmetric, centred, Futura lettering, key card at reception
-   PICTURE the hotel facade drawn in SVG, its central window framing the couple's photo
-   COLOUR blush pink ground, burgundy ink, mustard and mint as working colours
-   TYPE Jost (Futura-like) for everything, Playfair italic for one flourish
-   LAYOUT gate: one centred key card. Page: facade band with photo, then text, then a symmetric two-column details block, OSA at the end; stacks on phone */
-:root{color-scheme:light dark;--bg:light-dark(#f6d3d6,#2a1219);--paper:light-dark(#fdf1e8,#3a1c24);--ink:light-dark(#5a1e2c,#f6d3d6);--soft:light-dark(#8a4a57,#d9a7b0);--mus:light-dark(#e2ad3f,#e2ad3f);--mint:light-dark(#9fd1bd,#6fa893);--pink:light-dark(#ec9fb0,#b8607a);--wall:light-dark(#f1b6c2,#7a3446);--roof:light-dark(#c44a5e,#9c3247)}
+/* Wes Anderson-ish: pastel, symmetric, centred, Futura-like lettering.
+   Hero is a hotel-lobby portrait: name plaque, framed family photo, striped wallpaper, mint floor. */
+:root{color-scheme:light dark;--bg:light-dark(#f6d3d6,#2a1219);--paper:light-dark(#fdf1e8,#3a1c24);--ink:light-dark(#5a1e2c,#f6d3d6);--soft:light-dark(#8a4a57,#d9a7b0);--mus:#e2ad3f;--mint:light-dark(#9fd1bd,#5f9784);--pink:light-dark(#ec9fb0,#b8607a);--roof:light-dark(#c44a5e,#9c3247)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip;margin:0;text-align:center}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip;text-align:center}
 .band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1,h2{font-weight:500;letter-spacing:.06em;line-height:1.1;margin:0}
 h1{font-size:clamp(34px,6vw,60px)}
@@ -29,27 +24,31 @@ h2{font-size:clamp(24px,3.4vw,32px)}
 .fl{font-family:"Playfair Display",Georgia,serif;font-style:italic;letter-spacing:0;font-size:1.15em}
 p{margin:0 auto;max-width:34em}
 .rule{width:120px;height:9px;margin:22px auto;background:linear-gradient(var(--ink),var(--ink)) top/100% 2px no-repeat,linear-gradient(var(--ink),var(--ink)) bottom/100% 2px no-repeat}
+.stripes{background:repeating-linear-gradient(90deg,var(--bg) 0 40px,color-mix(in srgb,var(--bg) 82%,var(--pink)) 40px 80px)}
 /* gate */
-#gate{min-height:100svh;display:grid;place-items:center;background:repeating-linear-gradient(90deg,var(--bg) 0 40px,color-mix(in srgb,var(--bg) 82%,var(--pink)) 40px 80px)}
+#gate{min-height:100svh;display:grid;place-items:center;padding:16px}
 .card{background:var(--paper);border:2px solid var(--ink);outline:6px solid var(--paper);box-shadow:0 0 0 8px var(--ink);padding:40px clamp(20px,5vw,48px);width:min(420px,calc(100% - 20px))}
 .card .no{font-size:15px;color:var(--soft);margin:6px 0 18px}
 label{display:block;font-size:15px;margin-bottom:8px}
-input{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);text-align:center;letter-spacing:.12em}
-input:focus{outline:3px solid var(--mus);outline-offset:2px}
-button{font:inherit;font-weight:500;letter-spacing:.1em;margin-top:14px;width:100%;min-height:48px;background:var(--ink);color:var(--paper);border:0;cursor:pointer}
-button:hover{background:var(--roof)}
+input,textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+#pw{text-align:center;letter-spacing:.12em}
+input:focus,textarea:focus{outline:3px solid var(--mus);outline-offset:2px}
+button,.btn{display:inline-block;font:inherit;font-weight:500;letter-spacing:.1em;margin-top:14px;min-height:48px;padding:12px 28px;background:var(--ink);color:var(--paper);border:0;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:var(--roof)}
+.card button{width:100%}
 .err{color:var(--roof);font-size:15px;min-height:1.6em;margin-top:10px}
 .shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-@media(prefers-reduced-motion:reduce){.shake{animation:none}}
-/* page */
-.hero{background:linear-gradient(var(--bg) 0 70%,var(--mint) 70%);padding-top:clamp(24px,4vw,48px)}
-.hotel{position:relative;width:min(760px,100%);margin:0 auto;aspect-ratio:760/560}
-.hotel svg{position:absolute;inset:0;width:100%;height:100%}
-.photo{position:absolute;left:34%;top:31%;width:32%;height:44%;background:var(--paper);border:3px solid var(--mus);display:grid;place-items:center;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photo span{font-size:clamp(12px,1.7vw,15px);line-height:1.3;color:var(--soft);padding:8px}
-.sign{position:absolute;left:50%;top:12.5%;transform:translateX(-50%);font-weight:600;letter-spacing:.24em;font-size:clamp(11px,2.1vw,18px);color:#fdf1e8;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+/* hero */
+.hero{background:linear-gradient(transparent 0 82%,var(--mint) 82%),repeating-linear-gradient(90deg,var(--bg) 0 40px,color-mix(in srgb,var(--bg) 82%,var(--pink)) 40px 80px);padding:clamp(28px,5vw,56px) 16px 0}
+.roof{width:0;height:0;margin:0 auto;border-left:clamp(90px,16vw,150px) solid transparent;border-right:clamp(90px,16vw,150px) solid transparent;border-bottom:clamp(34px,6vw,56px) solid var(--roof)}
+.plaque{display:inline-block;background:var(--ink);color:#fdf1e8;font-weight:600;letter-spacing:.24em;font-size:clamp(14px,2.6vw,22px);padding:12px clamp(18px,4vw,36px);white-space:nowrap}
+.frame{width:min(440px,84vw);margin:26px auto 0;background:var(--mus);padding:clamp(10px,2vw,16px);border:4px solid var(--ink);box-shadow:0 0 0 10px var(--paper),0 0 0 14px var(--ink)}
+.frame img{width:100%;height:auto;aspect-ratio:1020/1494;object-fit:cover;border:3px solid var(--paper)}
+.floor{height:clamp(36px,6vw,64px)}
+.osa-cta{margin-top:28px}
 .intro{background:var(--paper)}
 .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px;max-width:900px;margin:0 auto}
 .box{border:2px solid var(--ink);padding:28px 20px;background:var(--paper)}
@@ -58,15 +57,26 @@ button:hover{background:var(--roof)}
 .prog{list-style:none;padding:0;margin:22px auto 0;max-width:420px}
 .prog li{display:grid;grid-template-columns:5em 1fr;text-align:left;padding:10px 0;border-bottom:1px dashed var(--soft)}
 .prog b{font-weight:600;white-space:nowrap}
+/* osa */
 .osa{background:var(--mus);color:#4a1724}
-.osa .box{background:#fdf1e8;border-color:#4a1724;max-width:520px;margin:24px auto 0;color:#4a1724}
-.sample{font-size:14px;color:var(--soft);padding:14px 16px 28px}
-.osa+.sample{background:var(--bg)}
+.osa form,.osa .done{background:#fdf1e8;color:#4a1724;border:2px solid #4a1724;max-width:560px;margin:24px auto 0;padding:28px clamp(16px,4vw,32px);text-align:left}
+.osa input,.osa textarea{background:#fff;color:#4a1724;border-color:#4a1724}
+.osa .f{margin-bottom:18px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice label{margin:0;border:2px solid #4a1724;padding:12px;text-align:center;cursor:pointer;font-size:16px;background:#fff}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice input:checked+span{font-weight:600}
+.choice label:has(input:checked){background:#4a1724;color:#fdf1e8}
+.choice label:has(input:focus-visible){outline:3px solid var(--roof);outline-offset:2px}
+.osa button{width:100%;background:#4a1724;color:#fdf1e8}
+.hint{font-size:14px;opacity:.8;margin-top:4px}
+.osa .deadline{margin-top:6px}
+.done{text-align:center!important}
+.sample{font-size:14px;color:var(--soft);padding:14px 16px 28px;background:var(--bg)}
 </style>
-
 </head>
 <body>
-<section id="gate">
+<section id="gate" class="stripes">
   <form class="card" id="f" autocomplete="off">
     <h1 style="font-size:32px">Välkommen</h1>
     <div class="rule"></div>
@@ -80,41 +90,17 @@ button:hover{background:var(--roof)}
 
 <main id="site" hidden>
   <section class="hero">
-    <div class="hotel">
-      <svg viewBox="0 0 760 560" aria-hidden="true">
-        <rect x="70" y="120" width="620" height="440" fill="var(--wall)"/>
-        <rect x="70" y="120" width="620" height="24" fill="var(--roof)"/>
-        <path d="M200 120 L380 20 L560 120Z" fill="var(--roof)"/>
-        <rect x="230" y="55" width="300" height="42" fill="var(--ink)"/>
-        <rect x="40" y="105" width="680" height="16" fill="var(--ink)"/>
-        <defs><g id="w"><rect width="52" height="78" fill="var(--paper)"/><rect y="0" width="52" height="16" fill="var(--mus)"/><rect x="24" y="16" width="4" height="62" fill="var(--wall)"/></g></defs>
-        <use href="#w" x="104" y="176"/><use href="#w" x="604" y="176"/>
-        <use href="#w" x="104" y="300"/><use href="#w" x="604" y="300"/>
-        <use href="#w" x="184" y="176"/><use href="#w" x="524" y="176"/>
-        <use href="#w" x="184" y="300"/><use href="#w" x="524" y="300"/>
-        <rect x="248" y="160" width="264" height="276" fill="var(--ink)"/>
-        <g fill="var(--mint)"><rect x="70" y="440" width="620" height="12"/></g>
-        <rect x="320" y="452" width="120" height="108" fill="var(--ink)"/>
-        <path d="M300 452 h160 l-12 -18 h-136z" fill="var(--mus)"/>
-        <g fill="var(--roof)">
-          <rect x="88" y="452" width="16" height="108"/><rect x="656" y="452" width="16" height="108"/>
-        </g>
-        <g fill="var(--paper)" opacity=".9">
-          <rect x="120" y="470" width="150" height="70"/><rect x="490" y="470" width="150" height="70"/>
-        </g>
-        <g fill="var(--pink)">
-          <rect x="120" y="470" width="150" height="14"/><rect x="490" y="470" width="150" height="14"/>
-        </g>
-      </svg>
-      <div class="sign">VIKTORIA</div>
-      <div class="photo" id="photo"><span>Fotot kommer här</span></div>
-    </div>
+    <div class="roof"></div>
+    <div class="plaque">VIKTORIA OCH PONTUS</div>
+    <div class="frame"><img src="familj.jpg" alt="Viktoria och Pontus med barnen" width="1020" height="1494"></div>
+    <div class="floor"></div>
   </section>
 
   <section class="band intro">
     <h1>Ni är <span class="fl">hjärtligt</span> välkomna</h1>
     <div class="rule"></div>
     <p>Vi vill fira tillsammans med er, med god mat, skål och dans långt in på natten. Läs igenom detaljerna nedan och svara gärna så snart ni kan.</p>
+    <a class="btn osa-cta" href="#osa">OSA HÄR</a>
   </section>
 
   <section class="band">
@@ -131,34 +117,82 @@ button:hover{background:var(--roof)}
     </ul>
   </section>
 
-  <section class="band osa">
-    <h2>Om svar</h2>
-    <div class="box">
-      <div class="big">Senast 15 januari</div>
-      <p style="margin-top:8px">Till Viktoria på 070-555 12 34. Meddela gärna allergier och specialkost.</p>
+  <section class="band osa" id="osa">
+    <h2>OSA här</h2>
+    <p class="deadline">Senast 15 januari 2027</p>
+    <form id="rsvp" novalidate>
+      <div class="f choice" role="radiogroup" aria-label="Kommer ni?">
+        <label><input type="radio" name="kommer" value="ja" checked><span>Vi kommer gärna</span></label>
+        <label><input type="radio" name="kommer" value="nej"><span>Tyvärr inte</span></label>
+      </div>
+      <div class="f"><label for="namn">Namn på alla som svarar</label><input id="namn" name="namn" maxlength="200" placeholder="Anna och Erik Svensson" required></div>
+      <div class="f" id="antalF"><label for="antal">Antal personer som kommer</label><input id="antal" name="antal" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
+      <div class="f" id="kostF"><label for="kost">Allergier eller specialkost</label><input id="kost" name="kost" maxlength="300"><div class="hint">Lämna tomt om ni äter allt.</div></div>
+      <div class="f"><label for="halsning">Hälsning till Viktoria och Pontus</label><textarea id="halsning" name="halsning" rows="3" maxlength="1000"></textarea></div>
+      <div class="err" id="rerr" role="alert"></div>
+      <button type="submit" id="rbtn">SKICKA SVAR</button>
+    </form>
+    <div class="done" id="done" hidden>
+      <h2 style="font-size:26px">Tack för ert svar!</h2>
+      <p style="margin-top:10px" id="doneTxt"></p>
+      <button type="button" id="again" style="width:auto">Ändra svar</button>
     </div>
   </section>
-  <p class="sample">Datum, plats, program och OSA är exempeltext tills den riktiga inbjudan finns.</p>
+  <p class="sample">Datum, plats och program är exempeltext tills den riktiga inbjudan finns.</p>
 </main>
 
 <script>
 {
   const PASS = 'pastell';
-  const gate = document.getElementById('gate'), site = document.getElementById('site');
-  const open = () => { gate.hidden = true; site.hidden = false; window.scrollTo(0, 0); };
+  const $ = id => document.getElementById(id);
+  const gate = $('gate'), site = $('site');
+  const open = () => { gate.hidden = true; site.hidden = false; };
   try { if (sessionStorage.getItem('inb-ok') === '1') open(); } catch (e) {}
-  document.getElementById('f').addEventListener('submit', e => {
+  $('f').addEventListener('submit', e => {
     e.preventDefault();
-    const pw = document.getElementById('pw'), err = document.getElementById('err'), card = e.target;
+    const pw = $('pw'), card = e.target;
     if (pw.value.trim().toLowerCase() === PASS) {
       try { sessionStorage.setItem('inb-ok', '1'); } catch (x) {}
-      open();
+      open(); window.scrollTo(0, 0);
     } else {
-      err.textContent = 'Fel lösenord, försök igen.';
+      $('err').textContent = 'Fel lösenord, försök igen.';
       card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
       pw.select();
     }
   });
+
+  const form = $('rsvp');
+  const sync = () => {
+    const ja = form.kommer.value === 'ja';
+    $('antalF').hidden = !ja; $('kostF').hidden = !ja;
+  };
+  form.addEventListener('change', sync); sync();
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const ja = form.kommer.value === 'ja';
+    const data = {
+      kommer: ja,
+      namn: form.namn.value.trim(),
+      antal: ja ? Math.max(1, parseInt(form.antal.value, 10) || 1) : 0,
+      kost: ja ? form.kost.value.trim() : '',
+      halsning: form.halsning.value.trim()
+    };
+    if (!data.namn) { $('rerr').textContent = 'Skriv namnet på alla som svarar.'; form.namn.focus(); return; }
+    $('rerr').textContent = ''; $('rbtn').disabled = true; $('rbtn').textContent = 'SKICKAR …';
+    try {
+      const r = await fetch('/api/osa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Något gick fel.');
+      form.hidden = true; $('done').hidden = false;
+      $('doneTxt').textContent = ja
+        ? `Vi ser fram emot att ses! ${data.antal} ${data.antal === 1 ? 'person' : 'personer'} anmälda.`
+        : 'Vad tråkigt att ni inte kan komma. Tack för att ni hörde av er.';
+    } catch (err) {
+      $('rerr').textContent = 'Svaret kunde inte skickas: ' + err.message + ' Försök igen om en stund.';
+    } finally {
+      $('rbtn').disabled = false; $('rbtn').textContent = 'SKICKA SVAR';
+    }
+  });
+  $('again').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; });
 }
 </script>
 </body>

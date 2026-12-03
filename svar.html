@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Svaren – Viktoria och Pontus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf1e8,#2a1219);--panel:light-dark(#f6d3d6,#3a1c24);--ink:light-dark(#5a1e2c,#f6d3d6);--soft:light-dark(#8a4a57,#d9a7b0);--line:light-dark(#e8cfc8,#55303a);--yes:light-dark(#5a1e2c,#f6d3d6);--no:#e2ad3f;--wait:light-dark(#ead7cf,#4a2a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,Futura,"Century Gothic",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+h1{font:500 clamp(34px,6vw,48px)/1.1 "Playfair Display",Georgia,serif;margin:0}
+h2{font:500 28px/1.2 "Playfair Display",Georgia,serif;margin:36px 0 16px}
+.meta{margin-top:6px;font-size:15px}.meta b{font-weight:600}
+.login{max-width:380px;margin:12vh auto 0;text-align:center}
+input{font:inherit;width:100%;padding:12px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);text-align:center}
+button{font:inherit;font-weight:500;letter-spacing:.08em;margin-top:12px;width:100%;min-height:46px;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+.err{color:#c44a5e;min-height:1.5em;margin-top:8px;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0}
+.nums div{padding:4px 18px;border-left:1px solid var(--line)}.nums div:first-child{padding-left:0;border-left:0}
+.nums b{display:block;font:500 44px/1.1 "Playfair Display",Georgia,serif}
+.nums span{font-size:15px;color:var(--soft)}
+.bar{display:flex;height:12px;margin:10px 0 10px;background:var(--wait)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.small{font-size:14px;color:var(--soft);margin-top:12px}
+ul{list-style:none;padding:0;margin:20px 0 0}
+li{padding:14px 0;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.row .r{font-size:14px;color:var(--soft);white-space:nowrap}
+.sub{font-size:14px;color:var(--soft);margin-top:2px}
+.note{background:var(--panel);padding:22px 24px;margin-top:28px}
+.note .k{font-size:14px;color:var(--soft)}
+.note p{font:500 20px/1.4 "Playfair Display",Georgia,serif;margin:6px 0 4px}
+.empty{padding:20px 0;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form class="login" id="login">
+    <h1>Svaren</h1>
+    <p class="meta">Endast för Viktoria och Pontus.</p>
+    <input id="pw" type="password" placeholder="Admin-lösenord" autocomplete="current-password" style="margin-top:18px">
+    <button>VISA SVAREN</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+
+  <main id="app" hidden>
+    <h1>Viktoria och Pontus</h1>
+    <div class="meta" id="countdown"></div>
+    <h2>Svaren</h2>
+    <div class="nums" id="nums"></div>
+    <div class="small" id="total"></div>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <div class="small" id="facts"></div>
+    <div class="note" id="note" hidden><div class="k">Senaste hälsningen</div><p id="noteTxt"></p><div class="k" id="noteWho"></div></div>
+    <h2>Alla svar</h2>
+    <ul id="list"></ul>
+  </main>
+</div>
+<script>
+{
+  // Ändra här när ni vet de riktiga uppgifterna.
+  const DATUM = '2027-02-13';        // festens datum
+  const SISTA_SVAR = '2027-01-15';   // sista svarsdag
+  const INBJUDNA = 0;                // totalt antal inbjudna personer (0 = visa inte "Inte svarat")
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dag = d => new Date(d).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' });
+  const langDag = d => new Date(d + 'T12:00').toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  async function load(pw) {
+    const r = await fetch('/api/svar', { headers: { 'x-admin-password': pw }, cache: 'no-store' });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Något gick fel.');
+    return j.svar;
+  }
+
+  function render(all) {
+    // Senaste svaret per namn gäller (om någon ändrat sitt svar).
+    const by = new Map();
+    for (const s of all) by.set(s.namn.toLowerCase().replace(/\s+/g, ' '), s);
+    const svar = [...by.values()].sort((a, b) => b.tid.localeCompare(a.tid));
+    const ja = svar.filter(s => s.kommer), nej = svar.filter(s => !s.kommer);
+    const kommer = ja.reduce((n, s) => n + s.antal, 0);
+    const kost = ja.filter(s => s.kost).length;
+    const vantar = INBJUDNA ? Math.max(0, INBJUDNA - kommer - nej.length) : 0;
+
+    const days = Math.ceil((new Date(DATUM + 'T00:00') - new Date()) / 864e5);
+    const ds = langDag(DATUM);
+    $('countdown').innerHTML = `${days > 0 ? `<b>${days} dagar kvar</b> · ` : ''}${ds.charAt(0).toUpperCase() + ds.slice(1)}`;
+
+    const cells = [[kommer, 'Kommer'], ...(INBJUDNA ? [[vantar, 'Inte svarat']] : []), [nej.length, 'Kommer inte']];
+    $('nums').innerHTML = cells.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+    const tot = INBJUDNA || (kommer + nej.length) || 1;
+    $('total').textContent = INBJUDNA ? `${INBJUDNA} personer på listan` : `${svar.length} svar hittills`;
+    $('bar').innerHTML = `<i style="width:${kommer / tot * 100}%;background:var(--yes)"></i>` + (INBJUDNA ? `<i style="width:${vantar / tot * 100}%;background:var(--wait)"></i>` : '') + `<i style="width:${nej.length / tot * 100}%;background:var(--no)"></i>`;
+    $('legend').innerHTML = `<span style="--c:var(--yes)">Kommer ${kommer}</span>` + (INBJUDNA ? `<span style="--c:var(--wait)">Inte svarat ${vantar}</span>` : '') + `<span style="--c:var(--no)">Kommer inte ${nej.length}</span>`;
+    $('facts').textContent = `${kost} svar med specialkost · Sista svarsdag ${dag(SISTA_SVAR)}`;
+
+    const h = svar.find(s => s.halsning);
+    $('note').hidden = !h;
+    if (h) { $('noteTxt').textContent = '”' + h.halsning + '”'; $('noteWho').textContent = h.namn; }
+
+    $('list').innerHTML = svar.length ? svar.map(s => `<li><div class="row"><span>${esc(s.namn)}</span><span class="r">${s.kommer ? `${s.antal} ${s.antal === 1 ? 'person kommer' : 'personer kommer'}` : 'Kommer inte'} · ${dag(s.tid)}</span></div>${s.kost ? `<div class="sub">Specialkost: ${esc(s.kost)}</div>` : ''}${s.halsning ? `<div class="sub">”${esc(s.halsning)}”</div>` : ''}</li>`).join('') : '<li class="empty">Inga svar än.</li>';
+  }
+
+  let saved = '';
+  try { saved = sessionStorage.getItem('adm') || ''; } catch (e) {}
+  async function go(pw) {
+    try {
+      const svar = await load(pw);
+      try { sessionStorage.setItem('adm', pw); } catch (e) {}
+      $('login').hidden = true; $('app').hidden = false; render(svar);
+    } catch (e) { $('err').textContent = e.message; }
+  }
+  $('login').addEventListener('submit', e => { e.preventDefault(); go($('pw').value); });
+  if (saved) go(saved);
+}
+</script>
+</body>
+</html>
