@@ -72,7 +72,7 @@ li{padding:14px 0;border-top:1px solid var(--line)}
   const DATUM = '2027-02-13';        // festens datum
   const SISTA_SVAR = '2027-01-15';   // sista svarsdag
   const INBJUDNA = 0;
-  const ENDPOINT = '';               // Google Apps Script-webbappens URL                // totalt antal inbjudna personer (0 = visa inte "Inte svarat")
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwfsUyxqYhFsWoOIIeinYkPmr5_GjHb5g_jeoRPM4ifpOhLB4rDbdCzu4Uzt3prX6Qt/exec';               // Google Apps Script-webbappens URL                // totalt antal inbjudna personer (0 = visa inte "Inte svarat")
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
