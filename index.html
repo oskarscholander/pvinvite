@@ -144,6 +144,8 @@ html{scroll-behavior:smooth}
 <script>
 {
   const PASS = 'pastell';
+  // Google Apps Script-webbappens URL (se google-apps-script.gs)
+  const ENDPOINT = '';
   const $ = id => document.getElementById(id);
   const gate = $('gate'), site = $('site');
   const open = () => { gate.hidden = true; site.hidden = false; };
@@ -180,8 +182,10 @@ html{scroll-behavior:smooth}
     if (!data.namn) { $('rerr').textContent = 'Skriv namnet på alla som svarar.'; form.namn.focus(); return; }
     $('rerr').textContent = ''; $('rbtn').disabled = true; $('rbtn').textContent = 'SKICKAR …';
     try {
-      const r = await fetch('/api/osa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Något gick fel.');
+      if (!ENDPOINT) throw new Error('Svarsfunktionen är inte kopplad än.');
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'Något gick fel.');
       form.hidden = true; $('done').hidden = false;
       $('doneTxt').textContent = ja
         ? `Vi ser fram emot att ses! ${data.antal} ${data.antal === 1 ? 'person' : 'personer'} anmälda.`

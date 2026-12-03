@@ -71,7 +71,8 @@ li{padding:14px 0;border-top:1px solid var(--line)}
   // Ändra här när ni vet de riktiga uppgifterna.
   const DATUM = '2027-02-13';        // festens datum
   const SISTA_SVAR = '2027-01-15';   // sista svarsdag
-  const INBJUDNA = 0;                // totalt antal inbjudna personer (0 = visa inte "Inte svarat")
+  const INBJUDNA = 0;
+  const ENDPOINT = '';               // Google Apps Script-webbappens URL                // totalt antal inbjudna personer (0 = visa inte "Inte svarat")
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -79,9 +80,10 @@ li{padding:14px 0;border-top:1px solid var(--line)}
   const langDag = d => new Date(d + 'T12:00').toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   async function load(pw) {
-    const r = await fetch('/api/svar', { headers: { 'x-admin-password': pw }, cache: 'no-store' });
+    if (!ENDPOINT) throw new Error('Svarsfunktionen är inte kopplad än.');
+    const r = await fetch(ENDPOINT + '?pw=' + encodeURIComponent(pw), { cache: 'no-store' });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || 'Något gick fel.');
+    if (!r.ok || j.error) throw new Error(j.error || 'Något gick fel.');
     return j.svar;
   }
 

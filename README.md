@@ -1,13 +1,14 @@
 # Inbjudan – Viktoria och Pontus
 
-Statisk sida på Vercel.
+Statisk sida på GitHub Pages: https://oskarscholander.github.io/pvinvite/
 
-- `index.html` – inbjudan (gästlösenord `pastell`, sätts i `PASS` i filen)
-- `svar.html` – svarssida för värdarna (admin-lösenord via env `ADMIN_PASSWORD`)
-- `api/osa.js` – tar emot OSA, `api/svar.js` – listar svaren
+- `index.html` – inbjudan (gästlösenord i `PASS`)
+- `svar.html` – svarssida för värdarna (admin-lösenordet ligger i Apps Script, inte i repot)
+- `google-apps-script.gs` – sparar OSA i ett Google-kalkylark
 
-## Inställning i Vercel
+## Koppla svaren
 
-1. Storage → Create Database → **Upstash for Redis** (gratis) → koppla till projektet. Det sätter `KV_REST_API_URL` och `KV_REST_API_TOKEN`.
-2. Settings → Environment Variables → lägg till `ADMIN_PASSWORD`.
-3. Redeploy.
+1. Skapa ett nytt Google-kalkylark, t.ex. "OSA Viktoria och Pontus".
+2. Tillägg → Apps Script. Ersätt koden med `google-apps-script.gs`, byt `ADMIN_PASSWORD`, spara.
+3. Distribuera → Ny distribution → typ **Webbapp**, Kör som **Jag**, Åtkomst **Alla**. Godkänn behörigheterna.
+4. Kopiera URL:en (slutar på `/exec`) och sätt den som `ENDPOINT` i `index.html` och `svar.html`.
