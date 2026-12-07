@@ -55,7 +55,7 @@ html{scroll-behavior:smooth}
 .box h3{font-weight:500;letter-spacing:.12em;font-size:15px;margin:0 0 10px;color:var(--soft)}
 .box .big{font-size:26px;font-weight:500;line-height:1.2}
 .prog{list-style:none;padding:0;margin:22px auto 0;max-width:420px}
-.prog li{display:grid;grid-template-columns:5em 1fr;text-align:left;padding:10px 0;border-bottom:1px dashed var(--soft)}
+.prog li{display:grid;grid-template-columns:6em 1fr;text-align:left;padding:10px 0;border-bottom:1px dashed var(--soft)}
 .prog b{font-weight:600;white-space:nowrap}
 /* osa */
 .osa{background:var(--mus);color:#4a1724}
@@ -72,6 +72,13 @@ html{scroll-behavior:smooth}
 .hint{font-size:14px;opacity:.8;margin-top:4px}
 .osa .deadline{margin-top:6px}
 .done{text-align:center!important}
+.sign{margin-top:22px;font-size:18px}
+.toast{background:var(--paper)}
+.toast a,.prog a{color:inherit;text-underline-offset:3px}
+.prog li{align-items:baseline}
+.four{max-width:1100px;grid-template-columns:1fr}
+@media(min-width:520px){.four{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.four{grid-template-columns:repeat(4,1fr)}}
 .sample{font-size:14px;color:var(--soft);padding:14px 16px 28px;background:var(--bg)}
 </style>
 </head>
@@ -97,29 +104,41 @@ html{scroll-behavior:smooth}
   </section>
 
   <section class="band intro">
-    <h1>Ni är <span class="fl">hjärtligt</span> välkomna</h1>
+    <h1>Kära familj <span class="fl">och</span> vänner</h1>
     <div class="rule"></div>
-    <p>Vi vill fira tillsammans med er, med god mat, skål och dans långt in på natten. Läs igenom detaljerna nedan och svara gärna så snart ni kan.</p>
+    <p>2019 förlovade vi oss. 2020 föddes Elis och fick sitt fina namn Elis Ziggy Eugen. 2021 fyllde vi båda 40 och skaffade kolonistuga. 2022 köpte vi ett hus och 2026 gifte vi oss äntligen! Allt detta och mer vill vi fira med er med en hejdundrande fest, på Matverkstaden i Lokstallarna på Kirseberg.</p>
+    <p style="margin-top:14px">Vi börjar med att skåla tillsammans och därefter blir det middag och fest. Vi hoppas att ni vill dansa hela kvällen med oss!</p>
+    <p class="sign">Varmt välkomna!<br><span class="fl">Pontus och Viktoria</span></p>
     <a class="btn osa-cta" href="#osa">OSA HÄR</a>
   </section>
 
   <section class="band">
-    <div class="details">
-      <div class="box"><h3>När</h3><div class="big">Lördag 13 februari 2027</div><p style="margin-top:8px">Klockan 17.00</p></div>
-      <div class="box"><h3>Var</h3><div class="big">Hotell Rosa</div><p style="margin-top:8px">Storgatan 1, Stockholm</p></div>
+    <div class="details four">
+      <div class="box"><h3>När</h3><div class="big">Lördag 17 april 2027</div><p style="margin-top:8px">Klockan 17.00 till sent</p></div>
+      <div class="box"><h3>Var</h3><div class="big">Matverkstaden</div><p style="margin-top:8px">Lokstallarna på Kirseberg<br>Södra Bulltoftavägen 51, Malmö</p></div>
+      <div class="box"><h3>Klädsel</h3><div class="big">Festfin</div></div>
+      <div class="box"><h3>Presenter</h3><div class="big">Behövs inte</div><p style="margin-top:8px">Vi vill bara fira med er</p></div>
     </div>
-    <h2 style="margin-top:56px">Kvällens program</h2>
+  </section>
+
+  <section class="band toast" id="kontakt">
+    <h2>Toastmadame <span class="fl">och</span> toastmaster</h2>
+    <div class="rule"></div>
+    <p>Vår toastmadame och toastmaster för kvällen är Lisa Nyström Sköld och Fabian Karlsson. Har du frågor om kvällen, vill hitta på någon kul lek, hålla tal, ställa till med ett quiz eller något annat festligt? Kontakta dem så hjälper de till att styra upp.</p>
+    <div class="details" style="margin-top:32px">
+      <div class="box"><h3>Toastmadame</h3><div class="big">Lisa Nyström Sköld</div><p style="margin-top:8px"><a href="tel:+4917644498203">0049 176 444 982 03</a></p></div>
+      <div class="box"><h3>Toastmaster</h3><div class="big">Fabian Karlsson</div><p style="margin-top:8px"><a href="tel:+46730304055">0730 30 40 55</a></p></div>
+    </div>
+    <h2 style="margin-top:56px;font-size:24px">Kontaktuppgifter till oss</h2>
     <ul class="prog">
-      <li><b>17.00</b><span>Välkomstdrink</span></li>
-      <li><b>18.30</b><span>Middag och tal</span></li>
-      <li><b>21.00</b><span>Tårta och kaffe</span></li>
-      <li><b>22.00</b><span>Dans</span></li>
+      <li><b>Pontus</b><a href="tel:+46733622774">0733 62 27 74</a></li>
+      <li><b>Viktoria</b><a href="tel:+46707776198">0707 77 61 98</a></li>
     </ul>
   </section>
 
   <section class="band osa" id="osa">
     <h2>OSA här</h2>
-    <p class="deadline">Senast 15 januari 2027</p>
+    <p class="deadline">Senast söndag 31 januari 2027</p>
     <form id="rsvp" novalidate>
       <div class="f choice" role="radiogroup" aria-label="Kommer ni?">
         <label><input type="radio" name="kommer" value="ja" checked><span>Vi kommer gärna</span></label>
@@ -138,12 +157,11 @@ html{scroll-behavior:smooth}
       <button type="button" id="again" style="width:auto">Ändra svar</button>
     </div>
   </section>
-  <p class="sample">Datum, plats och program är exempeltext tills den riktiga inbjudan finns.</p>
 </main>
 
 <script>
 {
-  const PASS = 'pastell';
+  const PASS = 'eugeneugenia'; // EugenEugenia (skiftläge spelar ingen roll)
   // Google Apps Script-webbappens URL (se google-apps-script.gs)
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycby82fREucACKq6AK2j0rkyBA1TddnWVox7KEL2miY-34eytusyX4kk_5-oSKuV8y08H/exec';
   const $ = id => document.getElementById(id);

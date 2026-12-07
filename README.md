@@ -2,7 +2,7 @@
 
 Statisk sida på GitHub Pages: https://oskarscholander.github.io/pvinvite/
 
-- `index.html` – inbjudan (gästlösenord i `PASS`)
+- `index.html` – inbjudan (gästlösenord `EugenEugenia`, satt i `PASS`)
 - `svar.html` – svarssida för värdarna (admin-lösenordet ligger i Apps Script, inte i repot)
 - `google-apps-script.gs` – sparar OSA i ett Google-kalkylark
 
