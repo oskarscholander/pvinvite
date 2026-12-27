@@ -73,7 +73,7 @@ html{scroll-behavior:smooth}
 .done{text-align:center!important}
 .sign{margin-top:22px;font-size:18px}
 .toast{background:var(--paper)}
-.toast a,.prog a{color:inherit;text-underline-offset:3px}
+.toast a,.prog a{overflow-wrap:anywhere;color:inherit;text-underline-offset:3px}
 .prog li{align-items:baseline}
 .four{max-width:1100px;grid-template-columns:1fr}
 @media(min-width:520px){.four{grid-template-columns:1fr 1fr}}
@@ -88,6 +88,7 @@ html{scroll-behavior:smooth}
 .map iframe{display:block;width:100%;height:clamp(280px,45vw,420px);border:0}
 .face{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 16px;border:3px solid var(--mus);box-shadow:0 0 0 3px var(--ink)}
 .ovrigt{background:var(--paper)}
+.elis{background:var(--mint)}
 .ovr{display:grid;gap:40px;max-width:900px;margin:0 auto;align-items:center}
 @media(min-width:720px){.ovr{grid-template-columns:1fr 1fr}}
 .frame.small{width:min(340px,80vw);margin:14px auto}
@@ -126,6 +127,18 @@ html{scroll-behavior:smooth}
     <a class="btn osa-cta" href="#osa">OSA HÄR</a>
   </section>
 
+  <section class="band elis" id="elis">
+    <h2>Elis</h2>
+    <div class="rule"></div>
+    <div class="ovr">
+      <div class="frame small"><img src="elis.jpg" alt="Elis med maskrosskrans" width="900" height="1178"></div>
+      <div class="ovrtxt">
+        <p>Den 29 januari 2020 kom han, blott några månader innan världen fick uppleva en pandemi. Någon namngivningsfest blev det därför inte tal om, så vi firar honom nu i stället!</p>
+        <p style="margin-top:14px">Elis, efter sin gammelmorfar, Ziggy, efter David Bowie, och Eugen liksom sin pappa, sina syskon, sina farbröder, sin farfar, gammelfarfar <em>och</em> sin gammelmorfar.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="band">
     <div class="details four">
       <div class="box"><h3>När</h3><div class="big">Lördag 17 april 2027</div><p style="margin-top:8px">Klockan 17.00 till sent</p></div>
@@ -153,10 +166,10 @@ html{scroll-behavior:smooth}
   <section class="band toast" id="kontakt">
     <h2>Toastmadame <span class="fl">och</span> toastmaster</h2>
     <div class="rule"></div>
-    <p>Vår toastmadame och toastmaster för kvällen är Lisa Nyström Sköld och Fabian Karlsson. Har du frågor om kvällen, vill hitta på någon kul lek, hålla tal, ställa till med ett quiz eller något annat festligt? Kontakta dem så hjälper de till att styra upp.</p>
+    <p>Vår toastmadame och toastmaster för kvällen är Lisa Nyström Sköld och Fabian Karlsson, två av våra käraste vänner. Har du frågor om kvällen, vill hitta på någon kul lek, hålla tal, ställa till med ett quiz eller något annat festligt? Kontakta dem så hjälper de till att styra upp. Mikrofon, skärm med mera finns i lokalen.</p>
     <div class="details" style="margin-top:32px">
-      <div class="box"><img class="face" src="lisa.jpg" alt="Lisa Nyström Sköld" width="480" height="480"><h3>Toastmadame</h3><div class="big">Lisa Nyström Sköld</div><p style="margin-top:8px"><a href="tel:+4917644498203">0049 176 444 982 03</a></p></div>
-      <div class="box"><img class="face" src="fabian.jpg" alt="Fabian Karlsson" width="480" height="480"><h3>Toastmaster</h3><div class="big">Fabian Karlsson</div><p style="margin-top:8px"><a href="tel:+46730304055">0730 30 40 55</a></p></div>
+      <div class="box"><img class="face" src="lisa.jpg" alt="Lisa Nyström Sköld" width="480" height="480"><h3>Toastmadame</h3><div class="big">Lisa Nyström Sköld</div><p style="margin-top:8px"><a href="tel:+4917644498203">0049 176 444 982 03</a><br><a href="mailto:lisans86@gmail.com">lisans86@gmail.com</a></p></div>
+      <div class="box"><img class="face" src="fabian.jpg" alt="Fabian Karlsson" width="480" height="480"><h3>Toastmaster</h3><div class="big">Fabian Karlsson</div><p style="margin-top:8px"><a href="tel:+46730304055">0730 30 40 55</a><br><a href="mailto:karlsson.fabians@gmail.com">karlsson.fabians@gmail.com</a></p></div>
     </div>
     <h2 style="margin-top:56px;font-size:24px">Kontaktuppgifter till oss</h2>
     <ul class="prog">
@@ -187,16 +200,11 @@ html{scroll-behavior:smooth}
     </div>
   </section>
   <section class="band ovrigt" id="ovrigt">
-    <h2>Övrigt</h2>
+    <h2>Övrig info</h2>
     <div class="rule"></div>
-    <div class="ovr">
-      <div class="frame small"><img src="elis.jpg" alt="Elis med maskrosskrans" width="900" height="1178"></div>
-      <div class="ovrtxt">
-        <h3>Elis</h3>
-        <p>Text om Elis kommer snart.</p>
-        <h3 style="margin-top:28px">Maten</h3>
-        <p>Text om maten kommer snart.</p>
-      </div>
+    <div class="details">
+      <div class="box"><h3>Maten</h3><p>Vi börjar med att skåla allihop, i någonting bubbligt och gott. Därefter blir det en trerättersmeny bestående av vegetariskt och fisk, något för alla smaker.</p></div>
+      <div class="box"><h3>Boende</h3><p>Kommer ni långväga och behöver boka boende? Kontakta oss om ni behöver tips!</p></div>
     </div>
   </section>
 </main>
